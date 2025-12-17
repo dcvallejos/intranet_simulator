@@ -1,0 +1,15 @@
+services:
+  backend:
+    image: depto/backend:1.0
+    build: ./backend
+
+  frontend:
+    image: depto/frontend:1.1
+    build: ./frontend
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
